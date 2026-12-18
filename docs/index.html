@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Delivery App — Console orders and delivery</title>
+  <meta name="description" content="A Java console program. An admin sets up restaurants, menus, and delivery people. A customer builds a cart and places an order. Records stay in memory.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="canonical" href="https://siddhubn.github.io/FoodDeliveryApp/">
+  <meta property="og:title" content="Food Delivery App">
+  <meta property="og:description" content="A Java console program. An admin sets up restaurants, menus, and delivery people. A customer builds a cart and places an order. Records stay in memory.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://siddhubn.github.io/FoodDeliveryApp/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#content">Food Delivery App</a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it is</a></li>
+          <li><a href="#used">Where it's used</a></li>
+          <li><a href="#run">Run locally</a></li>
+          <li><a href="#stack">Tech stack</a></li>
+          <li><a href="#future">Future scope</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="content">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Java 17 · Console</p>
+          <h1 id="content" tabindex="-1">Food Delivery App</h1>
+          <p class="tagline">Set up a menu, place an order from a cart, and assign a delivery person.</p>
+          <ul class="badges" aria-label="Technologies">
+            <li>Java 17</li>
+            <li>Scanner</li>
+            <li>ArrayList</li>
+            <li>HashMap</li>
+            <li>Eclipse</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-github" href="https://github.com/Siddhubn/FoodDeliveryApp">View on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <svg class="mark" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <rect x="38" y="28" width="84" height="104" stroke="#ffffff" stroke-width="3"/>
+            <path d="M54 52h52M54 72h52M54 92h32" stroke="#e10600" stroke-width="3"/>
+            <rect x="54" y="108" width="28" height="8" fill="#ffffff"/>
+          </svg>
+          <dl class="aside-facts">
+            <div>
+              <dt>Menus</dt>
+              <dd>Admin and Customer</dd>
+            </div>
+            <div>
+              <dt>Orders</dt>
+              <dd>status starts as Pending</dd>
+            </div>
+            <div>
+              <dt>Storage</dt>
+              <dd>lists reset on exit</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="what" aria-labelledby="what-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">01</p>
+          <h2 id="what-heading">What it is</h2>
+        </div>
+        <div class="prose">
+          <p>Food Delivery App is a Java program you run in a terminal. <code>FoodDeliverySystem.main</code> loops until you choose Exit. The first prompt is Admin Menu, Customer Menu, or Exit.</p>
+          <p>An admin adds restaurants, adds and removes food items, prints menus and orders, adds delivery people, and assigns one to an order. A customer is a <code>User</code> with a cart. That menu creates the customer, prints the same menus, adds food to the cart, prints the cart, and places an order.</p>
+          <p><code>FoodService</code>, <code>CustomerService</code>, and <code>OrderService</code> keep <code>ArrayList</code>s in memory. The README says there is no database and no payment step. Choosing Exit prints <code>Thanks for using Food Delivery System!!</code> and the lists are gone.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Admin menu</h3>
+            <p>Options 1 to 7 add, remove, or view restaurants, food, orders, and delivery people. Option 8 prints <code>Exiting Admin Module</code>. Restaurant, food, and delivery-person names are read with <code>Scanner.next()</code>, so each name is one word.</p>
+          </article>
+          <article class="card">
+            <h3>Customer and cart</h3>
+            <p><code>Customer</code> starts with an empty <code>Cart</code>. The cart is a <code>HashMap</code> from <code>FoodItem</code> to a quantity. <code>addItem</code> adds to the quantity already stored for that same object.</p>
+          </article>
+          <article class="card">
+            <h3>Place order</h3>
+            <p>The order id is the current order count plus one. Status starts as <code>Pending</code>. Items are copied from the cart, the order is stored, and the cart map is cleared. The program prints the order id.</p>
+          </article>
+          <article class="card">
+            <h3>Delivery assignment</h3>
+            <p>The admin enters an order id and a delivery person id. If both are in the lists, <code>setDeliveryPerson</code> runs. The status string stays <code>Pending</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Prices on screen</h3>
+            <p>The menu printer writes <code>Price: $</code> and the item's double. The cart printer writes <code>Cost: Rs.</code> and <code>Total Cost: Rs.</code> for quantity times price.</p>
+          </article>
+          <article class="card">
+            <h3>Missing customer or item</h3>
+            <p>An unknown customer id prints <code>Customer not found!</code>. An unknown food item prints <code>Food item not found!</code>. An empty cart refuses the order and says to add items first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="used" aria-labelledby="used-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">02</p>
+          <h2 id="used-heading">Where it's used</h2>
+        </div>
+        <div class="prose">
+          <p>You run this yourself from a shell. The repo has no hosted app, no database URL, and no payment client. It fits when you want to walk one order through the three packages on your machine.</p>
+        </div>
+        <div class="split-grid">
+          <article class="card">
+            <h3>Build a small menu</h3>
+            <p>In the admin menu, add a restaurant and a food item. View Restaurants and Menus prints the id, name, and price.</p>
+          </article>
+          <article class="card">
+            <h3>Take one order</h3>
+            <p>In the customer menu, create a customer, add that food to the cart, and place the order. The cart total uses <code>Rs.</code> before the order is stored.</p>
+          </article>
+          <article class="card">
+            <h3>Hand the order off</h3>
+            <p>Back in the admin menu, add a delivery person and assign that id to the order id. View Orders prints the person name, or <code>Not Assigned</code>.</p>
+          </article>
+          <article class="card">
+            <h3>Stop and lose the lists</h3>
+            <p>Nothing writes a file. Exit from the first menu ends <code>main</code>. The next launch starts with empty restaurant, customer, order, and delivery lists.</p>
+          </article>
+        </div>
+        <p class="prose">The <code>application</code> package reads the terminal. <code>entities</code> holds users, restaurants, carts, and orders. <code>services</code> holds the lists. The README describes that same split.</p>
+      </div>
+    </section>
+
+    <section class="section" id="run" aria-labelledby="run-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">03</p>
+          <h2 id="run-heading">Run it locally</h2>
+        </div>
+        <div class="prose">
+          <h3>Prerequisites</h3>
+          <ul class="plain-list">
+            <li>JDK 17. The README says to install JDK 17. <code>.classpath</code> uses a JavaSE-17 JRE container, and <code>.settings/org.eclipse.jdt.core.prefs</code> sets compiler source, target, and compliance to 17.</li>
+            <li>A POSIX shell for the compile commands. The README limits that block to a POSIX shell.</li>
+          </ul>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Clone</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-clone" aria-label="Copy clone commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-clone">git clone https://github.com/Siddhubn/FoodDeliveryApp.git
+cd FoodDeliveryApp</code></pre>
+        </div>
+
+        <div class="copyable">
+          <div class="code-bar">
+            <p class="block-label">Compile and run</p>
+            <div class="copy">
+              <button type="button" class="copy-button" command="--copy" commandfor="cmd-run" aria-label="Copy compile and run commands">
+                <svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"></use></svg>
+                <svg class="icon icon-check" aria-hidden="true"><use href="#i-check"></use></svg>
+              </button>
+              <span class="tip" role="status"></span>
+            </div>
+          </div>
+          <pre tabindex="0"><code id="cmd-run">mkdir -p out
+find src -name '*.java' > out/sources.txt
+javac -d out @out/sources.txt
+java -cp out com.tns.fooddeliverysystem.application.FoodDeliverySystem</code></pre>
+        </div>
+        <p>Those four lines are the README's block, run from the repository root. The Eclipse project <code>FoodDeliverySystem</code> compiles the same <code>src</code> tree into <code>bin</code> instead of <code>out</code>. The main class is the same.</p>
+
+        <h3>Environment variables</h3>
+        <p>This program reads no environment variables. There is no <code>.env</code> file and no <code>System.getenv</code> call in the sources.</p>
+
+        <h3>What you type</h3>
+        <p>The first menu is:</p>
+        <ul class="plain-list">
+          <li><code>1</code> Admin Menu</li>
+          <li><code>2</code> Customer Menu</li>
+          <li><code>3</code> Exit</li>
+        </ul>
+        <p>Admin menu: 1 Add Restaurant, 2 Add Food Item to Restaurant, 3 Remove Food Item from Restaurant, 4 View Restaurants and Menus, 5 View Orders, 6 Add Delivery Person, 7 Assign Delivery Person to Order, 8 Exit.</p>
+        <p>Customer menu: 1 Add Customer, 2 View Food Items, 3 Add Food to Cart, 4 View Cart, 5 Place Order, 6 View Orders, 7 Exit.</p>
+        <p>The README's path is to add a restaurant and a menu item as admin, create a customer and place an order as the customer, then return to the admin menu and assign a delivery person. Names and usernames use <code>Scanner.next()</code>, so type one word. Ids, prices, quantities, and contact numbers are numeric.</p>
+      </div>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">04</p>
+          <h2 id="stack-heading">Tech stack</h2>
+        </div>
+        <ul class="stack">
+          <li>
+            <strong>Java 17</strong>
+            <p>README prerequisite. Eclipse compiler source, target, and compliance are 17, with release enabled. Source files are UTF-8.</p>
+          </li>
+          <li>
+            <strong>FoodDeliverySystem</strong>
+            <p><code>main</code> is in <code>src/com/tns/fooddeliverysystem/application/FoodDeliverySystem.java</code>. Input is <code>java.util.Scanner</code> on <code>System.in</code>.</p>
+          </li>
+          <li>
+            <strong>Entities</strong>
+            <p><code>User</code>, <code>Customer</code>, <code>Restaurant</code>, <code>FoodItem</code>, <code>Cart</code>, <code>Order</code>, and <code>DeliveryPerson</code> under <code>entities</code>. <code>Customer</code> extends <code>User</code>.</p>
+          </li>
+          <li>
+            <strong>Services</strong>
+            <p><code>FoodService</code>, <code>CustomerService</code>, and <code>OrderService</code>. <code>getCustomer</code> uses <code>List.stream()</code>, <code>filter</code>, and <code>findFirst</code>.</p>
+          </li>
+          <li>
+            <strong>Collections</strong>
+            <p><code>ArrayList</code> for restaurants, customers, orders, and delivery people. <code>HashMap</code> for cart lines and for the items copied onto an order.</p>
+          </li>
+          <li>
+            <strong>Eclipse</strong>
+            <p>Project name <code>FoodDeliverySystem</code> in <code>.project</code>. Source folder <code>src</code>, output folder <code>bin</code>, Java builder only. No Maven or Gradle file, and <code>.classpath</code> has no third-party jar.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="future" aria-labelledby="future-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-index">05</p>
+          <h2 id="future-heading">Future scope</h2>
+        </div>
+        <div class="prose">
+          <p>These are the next steps already visible in the code and the README, not a new product plan.</p>
+        </div>
+        <ol class="steps">
+          <li>Store <code>contactNo</code> on <code>User</code>. The constructor takes the number and never assigns the field, so <code>getContactNo()</code> stays 0. <code>DeliveryPerson</code> does save the number it reads.</li>
+          <li>Call <code>viewCustomers</code> from a menu, or remove it. It is private in <code>FoodDeliverySystem</code>, it is the only caller of <code>getCustomers</code>, and the menus never reach it. It would also print contact 0 until <code>User</code> stores the number.</li>
+          <li>Call <code>Cart.removeItem</code> from the customer menu. You can add a line, and placing an order clears the whole map. No prompt removes one item.</li>
+          <li>Call <code>setStatus</code> when an order moves on. New orders set status to <code>Pending</code>. Assigning a delivery person does not change that string.</li>
+          <li>Call <code>setDeliveryAddress</code>. Nothing asks for an address, and <code>Order.toString</code> prints <code>deliveryAddress</code> as null.</li>
+          <li>Call <code>FoodService.getAllFoodItems</code> and <code>OrderService.getDeliveryPersons</code>, or delete them. No menu uses either method.</li>
+          <li>Stop printing success when the id is missing. Adding or removing a food item, and assigning a delivery person, return without a change if the restaurant, order, or person is absent. The menu still prints the success line.</li>
+          <li>Keep the lists somewhere. The README says there is no database and no payment integration. No class writes the lists to disk, and no class records a payment.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by <a href="https://github.com/Siddhubn">Siddharth B N</a></p>
+    </div>
+  </footer>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75"></rect>
+      <path d="M16 8V5H4v12h3" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M5 12.5 10 17.5 19 7.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </svg>
+  <script src="script.js"></script>
+</body>
+</html>

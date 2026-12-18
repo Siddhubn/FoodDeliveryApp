@@ -1,5 +1,7 @@
 # Food Delivery App
 
+**Live site:** https://siddhubn.github.io/FoodDeliveryApp/
+
 A Java console demo of the path from menu setup to order placement and delivery assignment. Admins manage restaurants, menus, and delivery people. Customers browse menus, build a cart, and place orders.
 
 ## Run locally
